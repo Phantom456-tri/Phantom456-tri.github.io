@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MOTI – Tu asistente contra la procrastinación</title>
+<meta name="description" content="MOTI arma tu plan del día y te acompaña con una personalidad para que empieces en 5 minutos. Tiene sitio web y está en Google Play Store.">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--y:#F7CB1F;--yd:#C9A200;--on:#2A2100;--soft:#FDF1C4;--bg:#FBF8EF;--card:#fff;--line:#E3E0D2;--text:#1D1B16;--dim:#6F6A5C;--blue:#1CB0F6;--orange:#FF9600;--green:#58CC02;--purple:#8B5CF6;--pink:#F48FB1;color-scheme:light}
+:root[data-theme="dark"]{--bg:#12110C;--card:#1D1B14;--line:#34301F;--text:#F6F2E6;--dim:#A8A290;color-scheme:dark}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Nunito,"Trebuchet MS",Helvetica,Arial,sans-serif;font-weight:700;line-height:1.5;overflow-x:hidden;transition:background .3s,color .3s}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+a{color:inherit;text-decoration:none}
+nav{position:sticky;top:0;z-index:10;backdrop-filter:blur(14px);background:color-mix(in srgb,var(--bg) 78%,transparent);border-bottom:2px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:22px;height:66px}
+.logo{font-weight:900;font-size:27px;letter-spacing:.05em;color:var(--y);text-shadow:0 2px 0 var(--yd)}
+.links{margin-left:auto;display:flex;gap:22px;align-items:center;font-size:14px;color:var(--dim)}
+.links a:hover{color:var(--text)}
+#theme{width:44px;height:44px;border-radius:14px;border:2px solid var(--line);border-bottom-width:4px;background:var(--card);color:var(--text);cursor:pointer;display:grid;place-items:center}
+#theme:active{transform:translateY(2px)}
+#theme svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+#theme .sun{display:none}
+[data-theme="dark"] #theme .sun{display:block}[data-theme="dark"] #theme .moon{display:none}
+.hero{position:relative;padding:60px 0 50px}
+.blob{position:absolute;border-radius:50%;filter:blur(70px);opacity:.35;z-index:-1;pointer-events:none;transition:background .4s}
+.hero .g{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center}
+h1{font-size:clamp(36px,6vw,60px);line-height:1.05;margin:0 0 18px;font-weight:900}
+h1 em{font-style:normal;color:var(--y);text-shadow:0 3px 0 var(--yd)}
+.lead{font-size:19px;color:var(--dim);max-width:500px;margin:0 0 24px}
+.avail{display:flex;gap:12px;flex-wrap:wrap}
+.chip{display:flex;align-items:center;gap:10px;background:var(--card);border:2px solid var(--line);border-bottom-width:4px;border-radius:16px;padding:10px 16px;font-size:14px}
+.chip i{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:var(--c)}
+.chip svg{width:18px;height:18px;stroke:#fff;fill:none;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.chip small{display:block;color:var(--dim);font-size:12px;line-height:1.1}
+.stage{position:relative;display:grid;place-items:center;min-height:540px}
+.phone{width:262px;border-radius:38px;border:8px solid var(--text);background:var(--bg);padding:14px 12px 16px;box-shadow:0 30px 60px -20px rgba(0,0,0,.35);transform:rotate(3deg);position:relative;z-index:2}
+.ph-h{display:flex;align-items:center;gap:8px;margin-bottom:10px}
+.av{width:34px;height:34px;border-radius:50%;background:var(--y);color:var(--on);display:grid;place-items:center;font-weight:900;font-size:15px}
+.pill{font-weight:900;font-size:11px;border-radius:10px;padding:2px 8px;color:var(--c);background:color-mix(in srgb,var(--c) 16%,transparent);white-space:nowrap}
+.bar{height:11px;border-radius:8px;background:color-mix(in srgb,var(--text) 10%,transparent);overflow:hidden}.bar i{display:block;height:100%;width:62%;background:var(--y);border-radius:8px;transition:background .3s}
+.tk{display:flex;align-items:center;gap:9px;background:var(--card);border:2px solid var(--line);border-bottom-width:4px;border-radius:16px;padding:8px;margin-top:8px}
+.tk .d{width:30px;height:30px;border-radius:50%;background:var(--c);color:#fff;font-size:12px;font-weight:900;display:grid;place-items:center;flex:none}
+.tk b{display:block;font-size:11.5px;line-height:1.15}.tk span{font-size:10px;color:var(--dim)}
+.slotl{display:inline-block;margin-top:10px;font-size:9px;font-weight:900;letter-spacing:.08em;color:#fff;background:var(--c);border-radius:8px;padding:2px 9px}
+.tabs{display:flex;justify-content:space-around;margin-top:12px;padding-top:8px;border-top:2px solid var(--line)}
+.tabs u{width:22px;height:6px;border-radius:4px;background:var(--line);text-decoration:none}.tabs u:first-child{background:var(--y)}
+.fl{position:absolute;z-index:3;animation:fl 5s ease-in-out infinite}
+@keyframes fl{50%{transform:translateY(-16px) rotate(4deg)}}
+.bubble{position:absolute;z-index:4;left:-10px;bottom:46px;max-width:215px;background:var(--card);border:2px solid var(--line);border-bottom-width:5px;border-radius:20px;padding:11px 14px;font-size:13.5px;line-height:1.35}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px;margin:6px 0 20px}
+.stat{text-align:center;background:var(--card);border:2px solid var(--line);border-bottom-width:5px;border-radius:22px;padding:18px 8px}
+.stat b{font-size:36px;color:var(--c);display:block;line-height:1.1;font-weight:900}.stat span{font-size:13px;color:var(--dim)}
+section{padding:48px 0}
+h2{font-size:clamp(27px,4vw,40px);margin:0 0 8px;font-weight:900;text-align:center;line-height:1.15}
+.sub{text-align:center;color:var(--dim);margin:0 auto 32px;max-width:580px}
+.bento{display:grid;grid-template-columns:repeat(6,1fr);gap:16px}
+.card{background:var(--card);border:2px solid var(--line);border-bottom-width:5px;border-radius:24px;padding:22px;transition:transform .2s}
+.card:hover{transform:translateY(-4px)}
+.bento .card{grid-column:span 2}.bento .w{grid-column:span 3}.bento .card:last-child{grid-column:span 6}
+.card h3{margin:14px 0 4px;font-size:19px;font-weight:900}.card p{margin:0;color:var(--dim);font-size:15px}
+.ico{width:50px;height:50px;border-radius:50%;background:var(--c);display:grid;place-items:center;box-shadow:0 4px 0 rgba(0,0,0,.2)}
+.ico svg{width:25px;height:25px;stroke:#fff;fill:none;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;counter-reset:s}
+.steps .card{text-align:center;position:relative}
+.steps .card:before{counter-increment:s;content:counter(s);display:grid;place-items:center;width:48px;height:48px;margin:0 auto;border-radius:50%;background:var(--y);color:var(--on);font-size:22px;font-weight:900;box-shadow:0 4px 0 var(--yd)}
+.chars{display:grid;grid-template-columns:repeat(6,1fr);gap:12px}
+.ch{font:inherit;color:inherit;cursor:pointer;text-align:center;padding:16px 8px}
+.ch.on{background:var(--soft);border-color:var(--y)}
+.ch b{display:block;font-size:17px;margin-top:6px}.ch span{font-size:12px;color:var(--dim);display:block;line-height:1.25}
+.tag{font-size:10px;letter-spacing:.06em;text-transform:uppercase;color:#fff;background:var(--purple);border-radius:8px;padding:1px 8px;display:inline-block;margin-top:6px;font-style:normal}
+.hint{text-align:center;color:var(--dim);font-size:14px;margin-top:14px}
+.sw{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:10px 0 4px}
+.sw div{width:92px;height:36px;border-radius:12px;border:2px solid var(--line)}.sw .r{width:44px;height:44px;border-radius:50%}
+.cust h3{margin:16px 0 0;text-align:center}
+.get{border-radius:34px;padding:38px 22px;background:linear-gradient(135deg,var(--soft),color-mix(in srgb,var(--blue) 14%,var(--card)));border:2px solid var(--line);border-bottom-width:6px}
+.get .two{display:grid;grid-template-columns:1fr 1fr;gap:16px}.get .card{text-align:center}.url{color:var(--blue);text-decoration:underline;text-underline-offset:3px}.get .ico{margin:0 auto}
+footer{border-top:2px solid var(--line);padding:28px 0;text-align:center;color:var(--dim);font-size:14px}
+.rv{opacity:0;transform:translateY(22px);transition:opacity .6s,transform .6s}.rv.in{opacity:1;transform:none}
+@media(max-width:860px){.hero .g{grid-template-columns:1fr}.stage{min-height:500px}.bento .card,.bento .w{grid-column:span 6}.steps,.get .two{grid-template-columns:1fr}.chars{grid-template-columns:repeat(3,1fr)}.links a{display:none}}
+@media(prefers-reduced-motion:reduce){.fl{animation:none}.rv{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<nav><div class="wrap"><a href="#" class="logo">MOTI</a>
+<div class="links"><a href="#funciones">Funciones</a><a href="#personajes">Personajes</a><a href="#tienda">Personalización</a><a href="#disponible">Disponibilidad</a></div>
+<button id="theme" aria-label="Cambiar entre modo claro y oscuro" title="Modo claro / oscuro">
+<svg class="moon" viewBox="0 0 24 24"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5z"/></svg>
+<svg class="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5L19 19M5 19l1.5-1.5M17.5 6.5L19 5"/></svg></button>
+</div></nav>
+
+<header class="hero wrap">
+<div class="blob" style="width:420px;height:420px;background:var(--y);top:-60px;right:-80px"></div>
+<div class="blob" style="width:320px;height:320px;background:var(--blue);bottom:-60px;left:-60px;opacity:.22"></div>
+<div class="g">
+<div class="rv">
+<h1>Deja de postergar. <em>Empieza hoy</em>, en 5 minutos.</h1>
+<p class="lead">MOTI arma tu plan del día, te acompaña con la personalidad que elijas y convierte cada tarea en un pequeño logro.</p>
+<div class="avail">
+<div class="chip" style="--c:var(--blue)"><i><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg></i><div>Tiene sitio web<small><a class="url" href="https://moti2.edgeone.dev/" target="_blank" rel="noopener">moti2.edgeone.dev</a></small></div></div>
+<div class="chip" style="--c:var(--green)"><i><svg viewBox="0 0 24 24"><rect x="7" y="2" width="10" height="20" rx="2.5"/><path d="M11 18h2"/></svg></i><div>Está en Google Play Store<small>Para tu teléfono Android</small></div></div>
+</div></div>
+<div class="stage rv">
+<div class="fl" id="f1" style="top:20px;left:6px"></div><div class="fl" id="f2" style="top:70px;right:0;animation-delay:-2s"></div><div class="fl" id="f3" style="bottom:20px;right:20px;animation-delay:-3.5s"></div>
+<div class="phone">
+<div class="ph-h"><div class="av">A</div><div style="flex:1"><b style="font-size:13px">Ana</b><div style="display:flex;gap:5px;margin-top:2px"><span class="pill" style="--c:#FF9600">Racha 7</span><span class="pill" style="--c:#1CB0F6">Puntos 120</span></div></div></div>
+<div class="bar"><i></i></div>
+<span class="slotl" style="--c:#FF9600">MAÑANA</span>
+<div class="tk"><div class="d" style="--c:#FF9600">5</div><div><b>Regla de los 5 minutos</b><span>Abre lo primero de tu plan</span></div></div>
+<div class="tk"><div class="d" style="--c:#FF9600">20</div><div><b>Mapa mental del tema difícil</b><span>20 min</span></div></div>
+<span class="slotl" style="--c:#1CB0F6">TARDE</span>
+<div class="tk"><div class="d" style="--c:#1CB0F6">25</div><div><b>Bloque de trabajo profundo</b><span>Sin notificaciones</span></div></div>
+<div class="tabs"><u></u><u></u><u></u><u></u><u></u></div>
+</div>
+<div class="bubble" id="bub"></div>
+</div></div>
+</header>
+
+<div class="wrap"><div class="stats rv">
+<div class="stat" style="--c:#FF9600"><b>5 min</b><span>para empezar</span></div>
+<div class="stat" style="--c:#1CB0F6"><b>6</b><span>personalidades</span></div>
+<div class="stat" style="--c:#8B5CF6"><b>30+</b><span>recompensas</span></div>
+<div class="stat" style="--c:#58CC02"><b>2</b><span>idiomas</span></div>
+</div></div>
+
+<section id="funciones"><div class="wrap">
+<h2 class="rv">Todo para empezar y no parar</h2><p class="sub rv">Una app clara y divertida, hecha para que dar el primer paso sea fácil.</p>
+<div class="bento" id="feat"></div></div></section>
+
+<section><div class="wrap"><h2 class="rv">Así funciona</h2><p class="sub rv">Tres pasos y ya estás avanzando.</p>
+<div class="steps">
+<div class="card rv"><h3>Cuéntale tus metas</h3><p>Elige en qué quieres avanzar, qué te frena y cuánto tiempo tienes.</p></div>
+<div class="card rv"><h3>Recibe tu plan</h3><p>Tareas por mañana, tarde y noche, con lo más pesado en tu mejor momento.</p></div>
+<div class="card rv"><h3>Empieza 5 minutos</h3><p>Pon el temporizador. Lo difícil es arrancar; el resto ya va solo.</p></div>
+</div></div></section>
+
+<section id="personajes"><div class="wrap">
+<h2 class="rv">Elige a tu compañero</h2><p class="sub rv">Cada personalidad tiene su color, su voz y su forma de motivarte. Toda la app toma su color.</p>
+<div class="chars" id="chars"></div><p class="hint">Toca un personaje y mira cómo cambia esta página.</p></div></section>
+
+<section id="tienda"><div class="wrap">
+<h2 class="rv">Personaliza tu MOTI</h2><p class="sub rv">Gana puntos con cada tarea y cámbialos por banners, marcos, títulos, temas y nuevas personalidades.</p>
+<div class="card cust rv"><b>Banners</b><div class="sw">
+<div style="background:linear-gradient(135deg,#FF9E4A,#FF6B57,#A58BFF)"></div><div style="background:linear-gradient(135deg,#2FC4B2,#3D6FE0)"></div><div style="background:linear-gradient(135deg,#6CCB5F,#1D5E3A)"></div><div style="background:linear-gradient(135deg,#14133a,#5b3fd1,#e05bd0)"></div><div style="background:linear-gradient(135deg,#FFB3C7,#F48FB1,#FFE0EB)"></div></div>
+<h3>Marcos de perfil</h3><div class="sw">
+<div class="r" style="background:linear-gradient(135deg,#F7CB1F,#fff2a8,#E0AA20)"></div><div class="r" style="background:linear-gradient(135deg,#2FC4B2,#A58BFF)"></div><div class="r" style="background:linear-gradient(0deg,#FF3B1F,#FF9E4A,#F7CB1F)"></div><div class="r" style="background:conic-gradient(#f55,#fa3,#fd3,#5c5,#3cd,#55f,#c5f,#f55)"></div></div>
+<h3>Títulos y temas</h3><div class="sw"><span class="pill" style="--c:#F7B500">Madrugador</span><span class="pill" style="--c:#1CB0F6">Imparable</span><span class="pill" style="--c:#8B5CF6">Maestro del foco</span><span class="pill" style="--c:#58CC02">Leyenda</span><div style="width:44px;background:#8FE3C0"></div><div style="width:44px;background:#FFB38A"></div><div style="width:44px;background:#C9B8FF"></div></div>
+</div></div></section>
+
+<section id="disponible"><div class="wrap"><div class="get rv">
+<h2>MOTI vive en dos lugares</h2><p class="sub">La app tiene su propio sitio web y también está disponible en Google Play Store. Usa la que te quede mejor.</p>
+<div class="two">
+<div class="card"><div class="ico" style="--c:var(--blue)"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg></div><h3>Sitio web</h3><p>Funciona en el navegador del celular o la computadora, sin instalar nada.</p><p style="margin-top:10px"><a class="url" href="https://moti2.edgeone.dev/" target="_blank" rel="noopener">moti2.edgeone.dev</a></p></div>
+<div class="card"><div class="ico" style="--c:var(--green)"><svg viewBox="0 0 24 24"><rect x="7" y="2" width="10" height="20" rx="2.5"/><path d="M11 18h2"/></svg></div><h3>Google Play Store</h3><p>Una app instalada en tu Android, siempre a un toque de distancia.</p></div>
+</div></div></div></section>
+
+<footer><div class="wrap"><b class="logo" style="font-size:21px">MOTI</b><br>Tu asistente contra la procrastinación. Disponible en español e inglés.<br>Sitio web: <a class="url" href="https://moti2.edgeone.dev/" target="_blank" rel="noopener">moti2.edgeone.dev</a><br>&copy; 2026 MOTI. Todos los derechos reservados.</div></footer>
+
+<script>
+const R=document.documentElement;
+function setTheme(t){R.dataset.theme=t;try{localStorage.setItem("moti-theme",t)}catch(e){}}
+let t0=null;try{t0=localStorage.getItem("moti-theme")}catch(e){}
+setTheme(t0||(matchMedia("(prefers-color-scheme:dark)").matches?"dark":"light"));
+document.getElementById("theme").onclick=()=>setTheme(R.dataset.theme==="dark"?"light":"dark");
+
+const CH=[["Lumi","#F7CB1F","#2A2100","Siempre feliz de ayudar","¡Hola! Soy Lumi y me encanta ayudarte. ¿Por dónde empezamos?"],["Quip","#3D6FE0","#0F1B3D","Irónica, pero te ayuda","Hola. Soy Quip. Armo tu plan y te empujo. Sí, es tan glamuroso como suena."],["Dulci","#F48FB1","#4A1230","Cariñosa y muy contenta","¡Hola, cariño! Soy Dulci. ¿Qué necesitas hoy?"],["Pipo","#5BBF5B","#102A10","Curiosa de ayudar","¡Hola! Soy Pipo. Cuéntame, ¿qué quieres lograr hoy?"],["Zenna","#A58BFF","#1E1650","Calma y mindfulness","Hola. Soy Zenna. Respira: vamos paso a paso y sin prisa.",1],["Chispa","#FF9E4A","#3A1A00","Coach enérgico","¡Hola! ¡Soy Chispa, tu coach! ¡Vamos a darlo todo hoy!",1]];
+function face(c,s){const [n,f,ink]=c,br=n==="Quip"?`<path d="M26 34L40 40M74 34L60 40" stroke="${ink}" stroke-width="4" stroke-linecap="round"/>`:n==="Pipo"?`<path d="M28 32L42 34M58 28L72 24" stroke="${ink}" stroke-width="4" stroke-linecap="round"/>`:"";
+const m=n==="Quip"?"M34 66Q50 58 66 66":n==="Pipo"?"M44 66a6 8 0 1 0 12 0a6 8 0 1 0-12 0":"M34 62Q50 74 66 62";
+const ch=n==="Dulci"?'<circle cx="22" cy="60" r="6" fill="#E0527F" opacity=".5"/><circle cx="78" cy="60" r="6" fill="#E0527F" opacity=".5"/>':"";
+return `<svg width="${s}" height="${s}" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="46" fill="${f}"/><ellipse cx="36" cy="46" rx="4" ry="8" fill="${ink}"/><ellipse cx="64" cy="46" rx="4" ry="8" fill="${ink}"/>${br}<path d="${m}" fill="none" stroke="${ink}" stroke-width="5" stroke-linecap="round"/>${ch}</svg>`}
+const $=id=>document.getElementById(id);
+function pick(i){const c=CH[i],h=c[1].slice(1).match(/../g).map(x=>parseInt(x,16)),L=(.299*h[0]+.587*h[1]+.114*h[2])/255,s=R.style;
+s.setProperty("--y",c[1]);s.setProperty("--yd","#"+h.map(x=>Math.round(x*.76).toString(16).padStart(2,"0")).join(""));s.setProperty("--on",L>.62?"#2A2100":"#fff");s.setProperty("--soft",`color-mix(in srgb,${c[1]} 16%,var(--card))`);
+$("bub").textContent=c[4];[0,1,2].forEach(k=>$("f"+(k+1)).innerHTML=face(CH[(i+k+1)%6],k?46:58));
+document.querySelectorAll(".ch").forEach((b,j)=>b.classList.toggle("on",j===i))}
+$("chars").innerHTML=CH.map((c,i)=>`<button class="card ch" onclick="pick(${i})">${face(c,76)}<b>${c[0]}</b><span>${c[3]}</span>${c[5]?'<i class="tag">Desbloqueable</i>':""}</button>`).join("");
+const I={plan:'<path d="M5 4h14v16H5zM9 9h6M9 13h6"/>',time:'<circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 2h6"/>',chat:'<path d="M4 5h16v11H9l-5 4z"/>',chart:'<path d="M5 20V10M12 20V4M19 20v-7"/>',shop:'<path d="M5 8h14l-1 12H6zM9 8a3 3 0 0 1 6 0"/>',lang:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18"/>'};
+const F=[["plan","#FF9600","Plan del día","Tareas por franjas, ajustadas a tu tiempo, tus metas y tu mejor momento.",1],["time","#1CB0F6","Regla de los 5 minutos","Un temporizador con anillo que te ayuda a empezar sin presión.",1],["chat","#8B5CF6","Asistente con personalidad","Chatea con tu compañero: te motiva, achica tareas y rehace tu plan."],["chart","#58CC02","Progreso y rachas","Niveles, gráfica semanal e insignias para ver tu avance."],["shop","#F48FB1","Tienda de personalización","Banners, marcos, títulos y temas con tus puntos."],["lang","#F7B500","Español e inglés","Cambia de idioma cuando quieras, con modo claro y oscuro."]];
+$("feat").innerHTML=F.map(f=>`<div class="card rv ${f[4]?"w":""}"><div class="ico" style="--c:${f[1]}"><svg viewBox="0 0 24 24">${I[f[0]]}</svg></div><h3>${f[2]}</h3><p>${f[3]}</p></div>`).join("");
+pick(0);
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll(".rv").forEach(e=>io.observe(e));
+</script>
+</body>
+</html>
