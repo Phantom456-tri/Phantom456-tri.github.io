@@ -81,11 +81,53 @@ footer{border-top:2px solid var(--line);padding:28px 0;text-align:center;color:v
 .rv{opacity:0;transform:translateY(22px);transition:opacity .6s,transform .6s}.rv.in{opacity:1;transform:none}
 @media(max-width:860px){.hero .g{grid-template-columns:1fr}.stage{min-height:500px}.bento .card,.bento .w{grid-column:span 6}.steps,.get .two{grid-template-columns:1fr}.chars{grid-template-columns:repeat(3,1fr)}.links a{display:none}}
 @media(prefers-reduced-motion:reduce){.fl{animation:none}.rv{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
+
+#sp{position:absolute;left:0;bottom:-2px;height:4px;width:0;background:var(--y);border-radius:0 4px 4px 0;z-index:2}
+.links a{padding:4px 2px;border-radius:2px}.links a.act{color:var(--text);box-shadow:inset 0 -3px 0 var(--y)}
+.cur{display:inline-block;width:3px;height:1em;background:var(--y);margin-left:3px;vertical-align:-.15em;animation:cb 1s steps(1) infinite}@keyframes cb{50%{opacity:0}}
+svg ellipse{transform-box:fill-box;transform-origin:center;animation:bl 5s infinite}@keyframes bl{0%,94%,100%{transform:scaleY(1)}97%{transform:scaleY(.1)}}
+.stage{perspective:900px}.phone{transition:transform .15s ease-out}.fl svg{transition:transform .3s ease-out}.blob{transition:transform .4s ease-out,background .4s}
+.tk{cursor:pointer;transition:transform .15s,background .3s,border-color .3s}.tk:hover{transform:translateX(3px)}.tk:focus-visible{outline:3px solid var(--y)}
+.tk.dn{background:var(--soft);border-color:var(--y)}.tk.dn b{text-decoration:line-through;opacity:.6}.tk.dn .d{background:var(--green)}
+.bar i{transition:width .55s cubic-bezier(.3,1.4,.5,1),background .3s}
+.cap{position:absolute;bottom:0;left:0;right:0;text-align:center;font-size:13px;color:var(--dim);z-index:4}
+.mq{overflow:hidden;border-block:2px solid var(--line);padding:12px 0;background:var(--card);transform:rotate(-1deg);margin:18px -10px}
+.mt{display:flex;gap:34px;width:max-content;animation:mq 32s linear infinite}.mq:hover .mt{animation-play-state:paused}
+.mt span{font-weight:900;font-size:22px;color:var(--dim);white-space:nowrap;display:flex;align-items:center;gap:34px}.mt span:nth-child(3n+1){color:var(--y)}
+.mt span:after{content:"";width:10px;height:10px;border-radius:50%;background:var(--line)}@keyframes mq{to{transform:translateX(-50%)}}
+.bento .card,.stat{background:radial-gradient(240px circle at var(--mx,-999px) var(--my,-999px),color-mix(in srgb,var(--y) 18%,transparent),transparent 70%),var(--card)}
+.rv{transition-delay:var(--d,0s)}.card:hover{transition-delay:0s}
+.ch.on svg{animation:pop .5s}@keyframes pop{40%{transform:scale(1.14) rotate(-4deg)}100%{transform:none}}
+.pv{position:relative;display:flex;align-items:center;gap:10px;padding:14px;border-radius:18px;border:2px solid var(--line);overflow:hidden;margin-bottom:8px}
+.pv:before{content:"";position:absolute;inset:0;background:var(--bn,transparent);opacity:.4;transition:background .3s}.pv>*{position:relative}
+.sw>*{cursor:pointer;transition:transform .15s}.sw>*:hover{transform:scale(1.1)}
+@media(prefers-reduced-motion:reduce){.mt,.cur,svg ellipse,.ch.on svg{animation:none}}
+
+h1 em{color:transparent;text-shadow:none;background:linear-gradient(90deg,var(--y),var(--orange),var(--y));background-size:200% 100%;-webkit-background-clip:text;background-clip:text;animation:sh 5s linear infinite}@keyframes sh{to{background-position:200% 0}}
+.pt{position:absolute;bottom:-20px;border-radius:50%;background:var(--y);opacity:.28;animation:up linear infinite;z-index:-1;pointer-events:none}@keyframes up{to{transform:translateY(-560px) translateX(30px);opacity:0}}
+h2:after{content:"";display:block;width:0;height:5px;border-radius:4px;background:var(--y);margin:10px auto 0;transition:width .8s .3s}h2.in:after{width:70px}
+.card:hover .ico{animation:wig .6s}@keyframes wig{25%{transform:rotate(-10deg) scale(1.1)}75%{transform:rotate(10deg) scale(1.1)}}
+@keyframes sl{from{opacity:0;transform:translateX(24px)}}
+body,nav,.card,.stat,.chip,.phone,.get,.bubble{transition:background-color .5s,border-color .5s,color .5s}.card,.stat{transition:transform .2s,background-color .5s,border-color .5s,color .5s}
+.dts{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-bottom:18px}
+.dt{font:inherit;font-weight:900;color:var(--text);background:var(--card);border:2px solid var(--line);border-bottom-width:4px;border-radius:14px;padding:10px 16px;cursor:pointer;transition:.2s}.dt.on{background:var(--soft);border-color:var(--y);transform:translateY(-2px)}
+.dpanel{animation:sl .45s}.dpanel:hover{transform:none}.dg{display:grid;grid-template-columns:1.1fr .9fr;gap:28px;align-items:center}.dg h3{font-size:24px;margin:14px 0 6px}
+.bl{padding:0;margin:14px 0 0;list-style:none;display:grid;gap:8px}.bl li{padding-left:28px;position:relative;font-size:15px}.bl li:before{content:"";position:absolute;left:0;top:3px;width:18px;height:18px;border-radius:50%;background:var(--y)}
+.vis{display:grid;place-items:center;min-height:210px;gap:8px}.vis .tk{width:100%;max-width:300px}
+.dots{display:flex;gap:4px;padding:8px 12px}.dots i{width:8px;height:8px;border-radius:50%;background:var(--dim);animation:dd 1s infinite}.dots i:nth-child(2){animation-delay:.15s}.dots i:nth-child(3){animation-delay:.3s}@keyframes dd{50%{transform:translateY(-5px);opacity:.5}}
+.bars{display:flex;align-items:flex-end;gap:8px;height:160px}.bars i{width:24px;border-radius:8px 8px 4px 4px;background:var(--y);height:0;animation:gr .8s forwards}@keyframes gr{to{height:var(--h)}}
+.mini{display:grid;grid-template-columns:repeat(3,64px);gap:10px}.mini i{height:64px;border-radius:16px;border:2px solid var(--line);animation:sl .5s both}
+.th{font:inherit;font-weight:900;color:var(--text);cursor:pointer;padding:10px 14px;display:flex;align-items:center;gap:10px}.th i{display:flex}.th b{width:16px;height:30px;display:block}.th b:first-child{border-radius:8px 0 0 8px}.th b:last-child{border-radius:0 8px 8px 0}.th.on{border-color:var(--y);background:var(--soft)}
+.faq{max-width:760px;margin:0 auto;display:grid;gap:12px}.faq details{background:var(--card);border:2px solid var(--line);border-bottom-width:5px;border-radius:18px;padding:16px 20px}
+.faq summary{cursor:pointer;font-weight:900;font-size:17px;list-style:none;display:flex;justify-content:space-between;gap:12px}.faq summary::-webkit-details-marker{display:none}
+.faq summary:after{content:"+";font-size:26px;line-height:1;color:var(--y);transition:transform .3s}.faq details[open] summary:after{transform:rotate(135deg)}.faq p{margin:10px 0 0;color:var(--dim);animation:sl .4s}
+@media(max-width:860px){.dg{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){.pt,h1 em,.dots i,.dpanel,.bars i,.mini i,.card:hover .ico,.faq p{animation:none}.bars i{height:var(--h)}}
 </style>
 </head>
 <body>
-<nav><div class="wrap"><a href="#" class="logo">MOTI</a>
-<div class="links"><a href="#funciones">Funciones</a><a href="#personajes">Personajes</a><a href="#tienda">Personalización</a><a href="#disponible">Disponibilidad</a></div>
+<nav><div id="sp"></div><div class="wrap"><a href="#" class="logo">MOTI</a>
+<div class="links"><a href="#funciones">Funciones</a><a href="#personajes">Personajes</a><a href="#detalle">Detalle</a><a href="#tienda">Personalización</a><a href="#preguntas">Preguntas</a><a href="#disponible">Disponibilidad</a></div>
 <button id="theme" aria-label="Cambiar entre modo claro y oscuro" title="Modo claro / oscuro">
 <svg class="moon" viewBox="0 0 24 24"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5z"/></svg>
 <svg class="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5L19 19M5 19l1.5-1.5M17.5 6.5L19 5"/></svg></button>
@@ -98,6 +140,7 @@ footer{border-top:2px solid var(--line);padding:28px 0;text-align:center;color:v
 <div class="rv">
 <h1>Deja de postergar. <em>Empieza hoy</em>, en 5 minutos.</h1>
 <p class="lead">MOTI arma tu plan del día, te acompaña con la personalidad que elijas y convierte cada tarea en un pequeño logro.</p>
+<p class="lead" style="margin-top:-8px">Ideal para <b id="rot" style="color:var(--y)"></b><span class="cur"></span></p>
 <div class="avail">
 <div class="chip" style="--c:var(--blue)"><i><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg></i><div>Tiene sitio web<small><a class="url" href="https://moti2.edgeone.dev/" target="_blank" rel="noopener">moti2.edgeone.dev</a></small></div></div>
 <div class="chip" style="--c:var(--green)"><i><svg viewBox="0 0 24 24"><rect x="7" y="2" width="10" height="20" rx="2.5"/><path d="M11 18h2"/></svg></i><div>Está en Google Play Store<small>Para tu teléfono Android</small></div></div>
@@ -105,25 +148,27 @@ footer{border-top:2px solid var(--line);padding:28px 0;text-align:center;color:v
 <div class="stage rv">
 <div class="fl" id="f1" style="top:20px;left:6px"></div><div class="fl" id="f2" style="top:70px;right:0;animation-delay:-2s"></div><div class="fl" id="f3" style="bottom:20px;right:20px;animation-delay:-3.5s"></div>
 <div class="phone">
-<div class="ph-h"><div class="av">A</div><div style="flex:1"><b style="font-size:13px">Ana</b><div style="display:flex;gap:5px;margin-top:2px"><span class="pill" style="--c:#FF9600">Racha 7</span><span class="pill" style="--c:#1CB0F6">Puntos 120</span></div></div></div>
-<div class="bar"><i></i></div>
-<span class="slotl" style="--c:#FF9600">MAÑANA</span>
-<div class="tk"><div class="d" style="--c:#FF9600">5</div><div><b>Regla de los 5 minutos</b><span>Abre lo primero de tu plan</span></div></div>
-<div class="tk"><div class="d" style="--c:#FF9600">20</div><div><b>Mapa mental del tema difícil</b><span>20 min</span></div></div>
-<span class="slotl" style="--c:#1CB0F6">TARDE</span>
-<div class="tk"><div class="d" style="--c:#1CB0F6">25</div><div><b>Bloque de trabajo profundo</b><span>Sin notificaciones</span></div></div>
+<div class="ph-h"><div class="av">A</div><div style="flex:1"><b style="font-size:13px">Ana</b><div style="display:flex;gap:5px;margin-top:2px"><span class="pill" style="--c:var(--orange)">Racha 7</span><span class="pill" style="--c:var(--blue)">Puntos <i id="pts" style="font-style:normal">120</i></span></div></div></div>
+<div class="bar"><i id="pbar" style="width:8%"></i></div>
+<span class="slotl" style="--c:var(--orange)">MAÑANA</span>
+<div class="tk"><div class="d" style="--c:var(--orange)">5</div><div><b>Regla de los 5 minutos</b><span>Abre lo primero de tu plan</span></div></div>
+<div class="tk"><div class="d" style="--c:var(--orange)">20</div><div><b>Mapa mental del tema difícil</b><span>20 min</span></div></div>
+<span class="slotl" style="--c:var(--blue)">TARDE</span>
+<div class="tk"><div class="d" style="--c:var(--blue)">25</div><div><b>Bloque de trabajo profundo</b><span>Sin notificaciones</span></div></div>
 <div class="tabs"><u></u><u></u><u></u><u></u><u></u></div>
 </div>
-<div class="bubble" id="bub"></div>
+<div class="bubble" id="bub"></div><div class="cap" id="cap">Toca una tarea para completarla</div>
 </div></div>
 </header>
 
 <div class="wrap"><div class="stats rv">
-<div class="stat" style="--c:#FF9600"><b>5 min</b><span>para empezar</span></div>
-<div class="stat" style="--c:#1CB0F6"><b>6</b><span>personalidades</span></div>
-<div class="stat" style="--c:#8B5CF6"><b>30+</b><span>recompensas</span></div>
-<div class="stat" style="--c:#58CC02"><b>2</b><span>idiomas</span></div>
+<div class="stat" style="--c:var(--orange)"><b>5 min</b><span>para empezar</span></div>
+<div class="stat" style="--c:var(--blue)"><b>6</b><span>personalidades</span></div>
+<div class="stat" style="--c:var(--purple)"><b>30+</b><span>recompensas</span></div>
+<div class="stat" style="--c:var(--green)"><b>2</b><span>idiomas</span></div>
 </div></div>
+
+<div class="mq" aria-hidden="true"><div class="mt" id="mt"></div></div>
 
 <section id="funciones"><div class="wrap">
 <h2 class="rv">Todo para empezar y no parar</h2><p class="sub rv">Una app clara y divertida, hecha para que dar el primer paso sea fácil.</p>
@@ -140,13 +185,15 @@ footer{border-top:2px solid var(--line);padding:28px 0;text-align:center;color:v
 <h2 class="rv">Elige a tu compañero</h2><p class="sub rv">Cada personalidad tiene su color, su voz y su forma de motivarte. Toda la app toma su color.</p>
 <div class="chars" id="chars"></div><p class="hint">Toca un personaje y mira cómo cambia esta página.</p></div></section>
 
+<section id="detalle"><div class="wrap"><h2 class="rv">La app en detalle</h2><p class="sub rv">Todo lo que MOTI hace por ti, paso a paso.</p><div class="dts" id="dtabs" role="tablist"></div><div class="card dpanel" id="dpanel"></div></div></section>
+
 <section id="tienda"><div class="wrap">
 <h2 class="rv">Personaliza tu MOTI</h2><p class="sub rv">Gana puntos con cada tarea y cámbialos por banners, marcos, títulos, temas y nuevas personalidades.</p>
-<div class="card cust rv"><b>Banners</b><div class="sw">
+<div class="card cust rv"><div class="pv" id="pv"><div class="av" id="pav">A</div><b>Ana</b><span class="pill" id="pt" style="--c:var(--y)"></span></div><p class="hint" style="margin:0 0 12px">Toca un banner, un marco, un título o un tema para probarlo aquí.</p><b>Banners</b><div class="sw">
 <div style="background:linear-gradient(135deg,#FF9E4A,#FF6B57,#A58BFF)"></div><div style="background:linear-gradient(135deg,#2FC4B2,#3D6FE0)"></div><div style="background:linear-gradient(135deg,#6CCB5F,#1D5E3A)"></div><div style="background:linear-gradient(135deg,#14133a,#5b3fd1,#e05bd0)"></div><div style="background:linear-gradient(135deg,#FFB3C7,#F48FB1,#FFE0EB)"></div></div>
 <h3>Marcos de perfil</h3><div class="sw">
 <div class="r" style="background:linear-gradient(135deg,#F7CB1F,#fff2a8,#E0AA20)"></div><div class="r" style="background:linear-gradient(135deg,#2FC4B2,#A58BFF)"></div><div class="r" style="background:linear-gradient(0deg,#FF3B1F,#FF9E4A,#F7CB1F)"></div><div class="r" style="background:conic-gradient(#f55,#fa3,#fd3,#5c5,#3cd,#55f,#c5f,#f55)"></div></div>
-<h3>Títulos y temas</h3><div class="sw"><span class="pill" style="--c:#F7B500">Madrugador</span><span class="pill" style="--c:#1CB0F6">Imparable</span><span class="pill" style="--c:#8B5CF6">Maestro del foco</span><span class="pill" style="--c:#58CC02">Leyenda</span><div style="width:44px;background:#8FE3C0"></div><div style="width:44px;background:#FFB38A"></div><div style="width:44px;background:#C9B8FF"></div></div>
+<h3>Títulos</h3><div class="sw"><span class="pill" style="--c:#F7B500">Madrugador</span><span class="pill" style="--c:var(--blue)">Imparable</span><span class="pill" style="--c:var(--purple)">Maestro del foco</span><span class="pill" style="--c:var(--green)">Leyenda</span></div><h3>Temas: cada uno cambia todo el diseño</h3><div class="sw" id="themes"></div><p class="hint">Toca un tema otra vez para volver a la paleta original.</p>
 </div></div></section>
 
 <section id="disponible"><div class="wrap"><div class="get rv">
@@ -155,6 +202,8 @@ footer{border-top:2px solid var(--line);padding:28px 0;text-align:center;color:v
 <div class="card"><div class="ico" style="--c:var(--blue)"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg></div><h3>Sitio web</h3><p>Funciona en el navegador del celular o la computadora, sin instalar nada.</p><p style="margin-top:10px"><a class="url" href="https://moti2.edgeone.dev/" target="_blank" rel="noopener">moti2.edgeone.dev</a></p></div>
 <div class="card"><div class="ico" style="--c:var(--green)"><svg viewBox="0 0 24 24"><rect x="7" y="2" width="10" height="20" rx="2.5"/><path d="M11 18h2"/></svg></div><h3>Google Play Store</h3><p>Una app instalada en tu Android, siempre a un toque de distancia.</p></div>
 </div></div></div></section>
+
+<section id="preguntas"><div class="wrap"><h2 class="rv">Preguntas frecuentes</h2><p class="sub rv">Lo que casi todos quieren saber antes de empezar.</p><div class="faq" id="faq"></div></div></section>
 
 <footer><div class="wrap"><b class="logo" style="font-size:21px">MOTI</b><br>Tu asistente contra la procrastinación. Disponible en español e inglés.<br>Sitio web: <a class="url" href="https://moti2.edgeone.dev/" target="_blank" rel="noopener">moti2.edgeone.dev</a><br>&copy; 2026 MOTI. Todos los derechos reservados.</div></footer>
 
@@ -177,11 +226,78 @@ $("bub").textContent=c[4];[0,1,2].forEach(k=>$("f"+(k+1)).innerHTML=face(CH[(i+k
 document.querySelectorAll(".ch").forEach((b,j)=>b.classList.toggle("on",j===i))}
 $("chars").innerHTML=CH.map((c,i)=>`<button class="card ch" onclick="pick(${i})">${face(c,76)}<b>${c[0]}</b><span>${c[3]}</span>${c[5]?'<i class="tag">Desbloqueable</i>':""}</button>`).join("");
 const I={plan:'<path d="M5 4h14v16H5zM9 9h6M9 13h6"/>',time:'<circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 2h6"/>',chat:'<path d="M4 5h16v11H9l-5 4z"/>',chart:'<path d="M5 20V10M12 20V4M19 20v-7"/>',shop:'<path d="M5 8h14l-1 12H6zM9 8a3 3 0 0 1 6 0"/>',lang:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18"/>'};
-const F=[["plan","#FF9600","Plan del día","Tareas por franjas, ajustadas a tu tiempo, tus metas y tu mejor momento.",1],["time","#1CB0F6","Regla de los 5 minutos","Un temporizador con anillo que te ayuda a empezar sin presión.",1],["chat","#8B5CF6","Asistente con personalidad","Chatea con tu compañero: te motiva, achica tareas y rehace tu plan."],["chart","#58CC02","Progreso y rachas","Niveles, gráfica semanal e insignias para ver tu avance."],["shop","#F48FB1","Tienda de personalización","Banners, marcos, títulos y temas con tus puntos."],["lang","#F7B500","Español e inglés","Cambia de idioma cuando quieras, con modo claro y oscuro."]];
+const F=[["plan","var(--orange)","Plan del día","Tareas por franjas, ajustadas a tu tiempo, tus metas y tu mejor momento.",1],["time","var(--blue)","Regla de los 5 minutos","Un temporizador con anillo que te ayuda a empezar sin presión.",1],["chat","var(--purple)","Asistente con personalidad","Chatea con tu compañero: te motiva, achica tareas y rehace tu plan."],["chart","var(--green)","Progreso y rachas","Niveles, gráfica semanal e insignias para ver tu avance."],["shop","#F48FB1","Tienda de personalización","Banners, marcos, títulos y temas con tus puntos."],["lang","#F7B500","Español e inglés","Cambia de idioma cuando quieras, con modo claro y oscuro."]];
 $("feat").innerHTML=F.map(f=>`<div class="card rv ${f[4]?"w":""}"><div class="ico" style="--c:${f[1]}"><svg viewBox="0 0 24 24">${I[f[0]]}</svg></div><h3>${f[2]}</h3><p>${f[3]}</p></div>`).join("");
 pick(0);
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{threshold:.12});
 document.querySelectorAll(".rv").forEach(e=>io.observe(e));
+
+/* ---- interactividad y animación ---- */
+const RM=matchMedia("(prefers-reduced-motion:reduce)").matches;
+$("mt").innerHTML=["Empieza hoy","5 minutos","Sin presión","Un paso a la vez","Pequeños logros","Tu ritmo"].concat(["Empieza hoy","5 minutos","Sin presión","Un paso a la vez","Pequeños logros","Tu ritmo"]).map(w=>`<span>${w}</span>`).join("");
+// escritura rotativa
+const W=["estudiar","hacer ejercicio","trabajar en tus proyectos","ordenar tu casa","aprender idiomas"];let wi=0,ci=0,del=false;
+(function ty(){const w=W[wi];if(RM){$("rot").textContent=w;return}$("rot").textContent=w.slice(0,ci);if(!del&&ci===w.length){del=true;return setTimeout(ty,1500)}if(del&&ci===0){del=false;wi=(wi+1)%W.length}ci+=del?-1:1;setTimeout(ty,del?35:75)})();
+// progreso de scroll y sección activa
+addEventListener("scroll",()=>{const h=document.documentElement;$("sp").style.width=scrollY/(h.scrollHeight-innerHeight)*100+"%"},{passive:true});
+const lk=[...document.querySelectorAll(".links a")],so=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)lk.forEach(a=>a.classList.toggle("act",a.getAttribute("href")==="#"+e.target.id))}),{rootMargin:"-45% 0px -50% 0px"});
+lk.forEach(a=>{const t=document.querySelector(a.getAttribute("href"));t&&so.observe(t)});
+// cuenta animada
+function count(el,a,b,suf=""){if(RM){el.textContent=b+suf;return}const t0=performance.now();(function f(t){const k=Math.min((t-t0)/700,1);el.textContent=Math.round(a+(b-a)*(1-Math.pow(1-k,3)))+suf;if(k<1)requestAnimationFrame(f)})(t0)}
+const so2=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){const b=e.target.querySelector("b"),m=b.textContent.match(/^(\d+)(.*)$/);if(m)count(b,0,+m[1],m[2]);so2.unobserve(e.target)}}),{threshold:.6});
+document.querySelectorAll(".stat").forEach(e=>so2.observe(e));
+// aparición escalonada + foco de luz en tarjetas
+document.querySelectorAll(".bento .card,.steps .card,.stat,.chars .card").forEach((e,i)=>e.style.setProperty("--d",(i%6)*70+"ms"));
+document.querySelectorAll(".bento .card,.stat").forEach(c=>c.addEventListener("pointermove",e=>{const r=c.getBoundingClientRect();c.style.setProperty("--mx",e.clientX-r.left+"px");c.style.setProperty("--my",e.clientY-r.top+"px")}));
+// inclinación 3D del teléfono y parallax
+const st=document.querySelector(".stage"),ph=document.querySelector(".phone"),bl=[...document.querySelectorAll(".blob")];
+if(!RM){st.addEventListener("pointermove",e=>{const r=st.getBoundingClientRect(),x=(e.clientX-r.left)/r.width*2-1,y=(e.clientY-r.top)/r.height*2-1;ph.style.transform=`rotate(3deg) rotateY(${x*9}deg) rotateX(${-y*9}deg)`;document.querySelectorAll(".fl svg").forEach((s,i)=>s.style.transform=`translate(${-x*(10+i*6)}px,${-y*(10+i*6)}px)`)});
+st.addEventListener("pointerleave",()=>{ph.style.transform="";document.querySelectorAll(".fl svg").forEach(s=>s.style.transform="")});
+addEventListener("pointermove",e=>bl.forEach((b,i)=>b.style.transform=`translate(${(e.clientX/innerWidth-.5)*(i?-40:40)}px,${(e.clientY/innerHeight-.5)*(i?-40:40)}px)`))}
+// confeti
+function confetti(x,y){if(RM)return;const cs=["#F7CB1F","var(--orange)","var(--blue)","var(--green)","var(--purple)","#F48FB1"];for(let i=0;i<28;i++){const p=document.createElement("i"),a=Math.random()*6.28,v=110+Math.random()*170;p.style.cssText=`position:fixed;left:${x}px;top:${y}px;width:9px;height:14px;background:${cs[i%6]};border-radius:2px;z-index:99;pointer-events:none`;document.body.appendChild(p);p.animate([{transform:"translate(0,0) rotate(0)",opacity:1},{transform:`translate(${Math.cos(a)*v}px,${Math.sin(a)*v+240}px) rotate(${Math.random()*720}deg)`,opacity:0}],{duration:1000+Math.random()*500,easing:"cubic-bezier(.2,.7,.3,1)"}).onfinish=()=>p.remove()}}
+// teléfono interactivo: completa tareas
+let dn=0,pts=120;const TK=[...document.querySelectorAll(".tk")];
+function resetP(){dn=0;pts=120;TK.forEach(t=>{t.classList.remove("dn");t.querySelector(".d").textContent=t.dataset.n});$("pbar").style.width="8%";$("pts").textContent=120;$("cap").textContent="Toca una tarea para completarla"}
+TK.forEach(t=>{t.dataset.n=t.querySelector(".d").textContent;t.setAttribute("role","button");t.tabIndex=0;
+t.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();t.click()}};
+t.onclick=()=>{if(t.classList.contains("dn"))return;t.classList.add("dn");t.querySelector(".d").textContent="\u2713";dn++;count($("pts"),pts,pts+=5);$("pbar").style.width=Math.max(8,dn/TK.length*100)+"%";const r=t.getBoundingClientRect();confetti(r.left+r.width/2,r.top+r.height/2);
+if(dn===TK.length){$("cap").textContent="\u00a1Plan del día completado!";setTimeout(resetP,3000)}}});
+// burbuja que escribe + rebote al elegir personaje
+const pick0=pick;let bt;
+pick=function(i){pick0(i);const full=CH[i][4];clearInterval(bt);if(RM)return;let k=0;$("bub").textContent="";bt=setInterval(()=>{$("bub").textContent=full.slice(0,++k);if(k>=full.length)clearInterval(bt)},22);const v=document.querySelectorAll(".ch")[i].querySelector("svg");v.style.animation="none";v.getBoundingClientRect();v.style.animation=""};
+// personalización interactiva
+const sw=document.querySelectorAll(".cust .sw"),bg=d=>d.style.background,tog=(c,k)=>{c.classList.toggle("sel",!c.classList.contains("sel"));return c.classList.contains("sel")};
+sw[0].querySelectorAll("div").forEach(d=>d.onclick=()=>$("pv").style.setProperty("--bn",bg(d)));
+sw[1].querySelectorAll("div").forEach(d=>d.onclick=()=>{const c=bg(d).match(/rgb\([^)]*\)|#[0-9a-f]{3,8}/gi)||["#F7CB1F"];$("pav").style.boxShadow=`0 0 0 3px var(--card),0 0 0 7px ${c[1]||c[0]}`});
+sw[2].querySelectorAll("span").forEach(d=>d.onclick=()=>{$("pt").textContent=d.textContent;$("pt").style.setProperty("--c",d.style.getPropertyValue("--c"))});
+sw[2].querySelectorAll("div").forEach(d=>d.onclick=()=>{const c=bg(d);R.style.getPropertyValue("--bg")===`color-mix(in srgb,${c} 16%,var(--card))`?R.style.removeProperty("--bg"):R.style.setProperty("--bg",`color-mix(in srgb,${c} 16%,var(--card))`)});
+
+/* ---- detalle, paletas y más animación ---- */
+for(let i=0;i<14;i++){const e=document.createElement("i");e.className="pt";const z=6+Math.random()*12;e.style.cssText=`left:${Math.random()*100}%;width:${z}px;height:${z}px;animation-duration:${9+Math.random()*10}s;animation-delay:${-Math.random()*14}s`;document.querySelector(".hero").appendChild(e)}
+const row=(a,b,i,c)=>`<div class="tk" style="pointer-events:none;animation:sl .5s ${i*.12}s both"><div class="d" style="--c:${c}">${a}</div><div><b>${b}</b><span>${a} min</span></div></div>`;
+const DT=[["Plan del día","var(--orange)","plan","Un plan hecho a tu medida","Respondes un cuestionario corto y MOTI arma tu día por mañana, tarde y noche, con lo más pesado en tu mejor momento.",["Elige metas, bloqueos, tiempo y energía","Ajusta cada tarea con 5 min más o menos","Quita tareas, añade las tuyas o regenera el plan"],()=>[["5","Regla de los 5 minutos"],["20","Mapa mental"],["25","Trabajo profundo"]].map((r,i)=>row(r[0],r[1],i,"var(--orange)")).join("")],
+["Temporizador","var(--blue)","time","Empieza sin presión","Cada tarea tiene su propio temporizador con anillo. Lo difícil es arrancar; con el reloj en marcha, lo demás fluye.",["Cuenta regresiva con anillo de progreso","Si es demasiado, la haces más pequeña","Al terminar ganas 5 puntos y una celebración"],()=>'<svg viewBox="0 0 120 120" width="180"><circle r="50" cx="60" cy="60" fill="none" stroke="var(--line)" stroke-width="10"/><circle r="50" cx="60" cy="60" fill="none" stroke="var(--y)" stroke-width="10" stroke-linecap="round" stroke-dasharray="314" stroke-dashoffset="314" transform="rotate(-90 60 60)"><animate attributeName="stroke-dashoffset" from="314" to="0" dur="5s" repeatCount="indefinite"/></circle><text x="60" y="68" text-anchor="middle" font-size="22" font-weight="900" fill="var(--text)">5:00</text></svg>'],
+["Asistente","var(--purple)","chat","Un compañero, no un juez","Chatea con la personalidad que elegiste. Te motiva cuando no tienes ganas y te ayuda a rehacer tu día.",["Te anima y propone empezar con algo pequeño","Rehace tu plan o achica tus tareas","Puede responder con inteligencia artificial"],()=>'<div class="bubble" style="position:static;max-width:250px;animation:sl .5s both">Hoy solo cuenta empezar. ¿Hacemos 5 minutos?</div><div class="bubble" style="position:static;max-width:250px;background:var(--y);color:var(--on);margin-left:40px;animation:sl .5s .2s both">Está bien, vamos</div><div class="bubble dots" style="position:static;width:64px"><i></i><i></i><i></i></div>'],
+["Progreso","var(--green)","chart","Mira cuánto avanzas","Cada tarea suma puntos. Con ellos subes de nivel, mantienes tu racha y desbloqueas insignias.",["Un nivel nuevo cada 50 puntos","Gráfica de tus últimos 7 días","Rachas e insignias por tu constancia"],()=>'<div class="bars">'+[40,65,30,80,55,95,70].map((h,i)=>`<i style="--h:${h}%;animation-delay:${i*.1}s"></i>`).join("")+'</div>'],
+["Tienda","var(--pink)","shop","Hazla tuya","Gasta tus puntos en personalizar MOTI: cambia cómo se ve y cómo te acompaña.",["Banners, marcos, títulos y temas","Personalidades nuevas por desbloquear","Más de 30 recompensas de personalización"],()=>'<div class="mini">'+["#FF9E4A,#FF6B57","#2FC4B2,#3D6FE0","#6CCB5F,#1D5E3A","#14133a,#e05bd0","#FFB3C7,#F48FB1","#F7CB1F,#FF9E4A"].map((c,i)=>`<i style="background:linear-gradient(135deg,${c});animation-delay:${i*.08}s"></i>`).join("")+'</div>']];
+let dcur=0,dpaused=false;
+function showD(i){dcur=i;document.querySelectorAll(".dt").forEach((b,j)=>{b.classList.toggle("on",i===j);b.setAttribute("aria-selected",i===j)});const d=DT[i],p=$("dpanel");p.innerHTML=`<div class="dg"><div><div class="ico" style="--c:${d[1]}"><svg viewBox="0 0 24 24">${I[d[2]]}</svg></div><h3>${d[3]}</h3><p>${d[4]}</p><ul class="bl">${d[5].map(b=>`<li>${b}</li>`).join("")}</ul></div><div class="vis">${d[6]()}</div></div>`;p.style.animation="none";p.getBoundingClientRect();p.style.animation=""}
+$("dtabs").innerHTML=DT.map((d,i)=>`<button class="dt" role="tab" onclick="dpaused=true;showD(${i})">${d[0]}</button>`).join("");showD(0);
+if(!RM){setInterval(()=>{if(!dpaused)showD((dcur+1)%DT.length)},6500)}
+$("faq").innerHTML=[["¿Por qué solo 5 minutos?","Lo más difícil de una tarea es empezar. Cuando ya empezaste, seguir cuesta mucho menos. Si pasados los 5 minutos quieres parar, puedes."],["¿Y si un día no tengo ganas?","Díselo a tu personalidad en el chat: te propone algo más pequeño o achica las tareas de tu plan para que avanzar no se sienta como una carga."],["¿El asistente usa inteligencia artificial?","El chat puede responder con IA. Cuando no está disponible, cada personalidad responde con sus propios mensajes y sigue armando tu plan."],["¿Mi progreso se guarda?","Sí. Tus puntos, tu racha y tu plan se guardan en tu dispositivo, en cada lugar donde uses la app."],["¿Dónde puedo usar MOTI?","MOTI tiene sitio web y está en Google Play Store. Funciona en español y en inglés, con modo claro y oscuro."]].map(f=>`<details><summary>${f[0]}</summary><p>${f[1]}</p></details>`).join("");
+// temas = paletas completas
+function hsl(h,s,l){h=((h%360)+360)%360;s/=100;l/=100;const k=n=>(n+h/30)%12,a=s*Math.min(l,1-l),f=n=>l-a*Math.max(-1,Math.min(k(n)-3,Math.min(9-k(n),1)));return"#"+[f(0),f(8),f(4)].map(x=>Math.round(x*255).toString(16).padStart(2,"0")).join("")}
+function accent(c){const h=c.slice(1).match(/../g).map(x=>parseInt(x,16)),L=(.299*h[0]+.587*h[1]+.114*h[2])/255,s=R.style;s.setProperty("--y",c);s.setProperty("--yd","#"+h.map(x=>Math.round(x*.76).toString(16).padStart(2,"0")).join(""));s.setProperty("--on",L>.62?"#2A2100":"#fff");s.setProperty("--soft",`color-mix(in srgb,${c} 16%,var(--card))`)}
+let curCh=0;const pick1=pick;pick=function(i){curCh=i;pick1(i)};
+function applyTh(h){window.__th=h;const d=R.dataset.theme==="dark",s=R.style,K=["bg","card","line","text","dim","blue","orange","green","purple","pink"];
+if(h===null){K.forEach(k=>s.removeProperty("--"+k));pick1(curCh);return}
+const P={bg:hsl(h,d?30:45,d?8:96),card:hsl(h,d?25:40,d?12:99),line:hsl(h,d?20:25,d?22:86),text:hsl(h,d?30:35,d?95:12),dim:hsl(h,d?12:14,d?66:38),blue:hsl(h+160,70,55),orange:hsl(h+45,90,55),green:hsl(h-50,60,48),purple:hsl(h+110,65,62),pink:hsl(h+75,75,70)};
+K.forEach(k=>s.setProperty("--"+k,P[k]));accent(hsl(h,72,d?58:52))}
+const st0=setTheme;setTheme=function(t){st0(t);if(window.__th!=null)applyTh(window.__th)};
+const THS=[["Menta",155],["Durazno",20],["Lavanda",265],["Cielo",205],["Limón",62]];
+$("themes").innerHTML=THS.map(t=>`<button class="card th" data-h="${t[1]}"><i><b style="background:${hsl(t[1],72,52)}"></b><b style="background:${hsl(t[1]+45,90,55)}"></b><b style="background:${hsl(t[1]+160,70,55)}"></b><b style="background:${hsl(t[1],50,88)}"></b></i>${t[0]}</button>`).join("");
+document.querySelectorAll(".th").forEach(b=>b.onclick=()=>{const h=+b.dataset.h,off=window.__th===h;applyTh(off?null:h);document.querySelectorAll(".th").forEach(x=>x.classList.toggle("on",!off&&x===b))});
 </script>
 </body>
 </html>
